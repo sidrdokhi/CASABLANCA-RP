@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CasaBlanca RolePlay - Whitelist Application</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-city"></i>
+                <h1>CasaBlanca <span>RolePlay</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="#apply" class="nav-link">Apply</a>
+                <a href="#check-status" class="nav-link">Check Status</a>
+                <a href="#server-info" class="nav-link">Server Info</a>
+                <a href="#admin-contact" class="nav-link">Contact Admin</a>
+                <a href="admin.html" class="nav-link admin-login"><i class="fas fa-lock"></i> Admin</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>Welcome to CasaBlanca RolePlay</h2>
+                <p>The Most Immersive MTA:SA RolePlay Experience</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span id="totalApplications">0</span>
+                        <small>Total Applications</small>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="acceptedApplications">0</span>
+                        <small>Accepted</small>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-gamepad"></i>
+                        <span>24/7</span>
+                        <small>Server Uptime</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Whitelist Application Form -->
+    <section id="apply" class="application-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-edit"></i> Whitelist Application
+            </h2>
+            <p class="section-subtitle">Fill out all fields carefully. All fields are required.</p>
+            
+            <form id="whitelistForm" class="application-form">
+                <div class="form-grid">
+                    <!-- Personal Information -->
+                    <div class="form-group">
+                        <label for="realName">
+                            <i class="fas fa-user"></i> Real Name *
+                        </label>
+                        <input type="text" id="realName" name="realName" required 
+                               placeholder="Your first and last name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">
+                            <i class="fas fa-birthday-cake"></i> Age (IRL) *
+                        </label>
+                        <input type="number" id="age" name="age" required min="16" max="100"
+                               placeholder="Your real age">
+                    </div>
+                    
+                    <!-- RolePlay Information -->
+                    <div class="form-group">
+                        <label for="rpName">
+                            <i class="fas fa-mask"></i> RP Name *
+                        </label>
+                        <input type="text" id="rpName" name="rpName" required
+                               placeholder="Character first and last name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rpAge">
+                            <i class="fas fa-user-clock"></i> RP Age *
+                        </label>
+                        <input type="number" id="rpAge" name="rpAge" required min="18" max="80"
+                               placeholder="Character age">
+                    </div>
+                    
+                    <!-- Experience -->
+                    <div class="form-group full-width">
+                        <label for="hrpExperience">
+                            <i class="fas fa-headset"></i> HRP Experience *
+                        </label>
+                        <textarea id="hrpExperience" name="hrpExperience" required rows="4"
+                                  placeholder="Describe your Heavy RolePlay experience..."></textarea>
+                        <div class="char-counter">0 characters (Minimum: 50)</div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="rpExperience">
+                            <i class="fas fa-theater-masks"></i> RP Experience *
+                        </label>
+                        <textarea id="rpExperience" name="rpExperience" required rows="4"
+                                  placeholder="Describe your general RolePlay experience..."></textarea>
+                        <div class="char-counter">0 characters (Minimum: 50)</div>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="form-group">
+                        <label for="discordUsername">
+                            <i class="fab fa-discord"></i> Discord Username *
+                        </label>
+                        <input type="text" id="discordUsername" name="discordUsername" required
+                               placeholder="username#1234 or username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mtaSerial">
+                            <i class="fas fa-fingerprint"></i> MTA Serial *
+                        </label>
+                        <input type="text" id="mtaSerial" name="mtaSerial" required
+                               placeholder="Type /serial in MTA to get it">
+                        <small class="help-text">Find it by typing /serial in MTA</small>
+                    </div>
+                    
+                    <!-- Motivation -->
+                    <div class="form-group full-width">
+                        <label for="motivation">
+                            <i class="fas fa-star"></i> Motivation to Join CasaBlanca *
+                        </label>
+                        <textarea id="motivation" name="motivation" required rows="4"
+                                  placeholder="Why do you want to join our server? What can you contribute?"></textarea>
+                        <div class="char-counter">0 characters (Minimum: 100)</div>
+                    </div>
+                </div>
+                
+                <!-- Terms Agreement -->
+                <div class="terms-agreement">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        I agree to follow all server rules and maintain proper RolePlay standards. 
+                        I understand that false information may result in permanent ban.
+                    </label>
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                    <button type="reset" class="reset-btn">
+                        <i class="fas fa-redo"></i> Clear Form
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Status Check Section -->
+    <section id="check-status" class="status-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-search"></i> Check Application Status
+            </h2>
+            <p class="section-subtitle">Enter your Discord username or MTA Serial to check your status</p>
+            
+            <div class="status-check-form">
+                <div class="input-group">
+                    <div class="input-with-icon">
+                        <i class="fab fa-discord"></i>
+                        <input type="text" id="checkDiscord" placeholder="Discord Username">
+                    </div>
+                    <div class="input-with-icon">
+                        <i class="fas fa-fingerprint"></i>
+                        <input type="text" id="checkSerial" placeholder="MTA Serial">
+                    </div>
+                    <button id="checkStatusBtn" class="check-btn">
+                        <i class="fas fa-search"></i> Check Status
+                    </button>
+                </div>
+                <p class="form-note">Enter either Discord username OR MTA Serial (not both required)</p>
+            </div>
+            
+            <!-- Status Result Display -->
+            <div id="statusResult" class="status-result" style="display: none;">
+                <!-- Results will be displayed here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Server Information -->
+    <section id="server-info" class="server-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-server"></i> Server Information
+            </h2>
+            
+            <div class="server-info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Server Connection</h3>
+                    <p class="server-ip">mtasa://127.0.0.1:22003</p>
+                    <button onclick="copyToClipboard('mtasa://127.0.0.1:22003')" class="copy-btn">
+                        <i class="fas fa-copy"></i> Copy IP
+                    </button>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <h3>Join Our Discord</h3>
+                    <p>Get support, meet the community, and receive updates</p>
+                    <a href="https://discord.gg/casablancarp" target="_blank" class="discord-btn">
+                        <i class="fab fa-discord"></i> Join Discord Server
+                    </a>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Server Rules</h3>
+                    <p>Read our rules before applying</p>
+                    <button class="rules-btn" onclick="showRules()">
+                        <i class="fas fa-scroll"></i> View Rules
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Contacts (MAX 2 ONLY) -->
+    <section id="admin-contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-headset"></i> Contact Admin
+            </h2>
+            <p class="section-subtitle">Need help? Contact one of our administrators</p>
+            
+            <div class="admin-contacts-grid">
+                <!-- Admin 1 -->
+                <div class="admin-contact-card">
+                    <div class="admin-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Alex Morgan</h3>
+                    <p class="admin-role">Lead Administrator</p>
+                    <div class="contact-info">
+                        <i class="fab fa-discord"></i>
+                        <span>alex.morgan</span>
+                    </div>
+                    <button class="contact-btn" onclick="contactAdmin('alex.morgan')">
+                        <i class="fab fa-discord"></i> Contact on Discord
+                    </button>
+                </div>
+                
+                <!-- Admin 2 -->
+                <div class="admin-contact-card">
+                    <div class="admin-avatar">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Marcus Chen</h3>
+                    <p class="admin-role">Senior Administrator</p>
+                    <div class="contact-info">
+                        <i class="fab fa-discord"></i>
+                        <span>marcus.chen</span>
+                    </div>
+                    <button class="contact-btn" onclick="contactAdmin('marcus.chen')">
+                        <i class="fab fa-discord"></i> Contact on Discord
+                    </button>
+                </div>
+            </div>
+            
+            <div class="contact-note">
+                <i class="fas fa-info-circle"></i>
+                <p>Please check your application status first before contacting admins. 
+                Allow 24-48 hours for application review.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-city"></i>
+                    <h3>CasaBlanca RolePlay</h3>
+                    <p>San Andreas Most Immersive RolePlay Experience</p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#apply">Apply</a>
+                    <a href="#check-status">Check Status</a>
+                    <a href="#server-info">Server Info</a>
+                    <a href="#admin-contact">Contact</a>
+                    <a href="admin.html">Admin</a>
+                </div>
+                
+                <div class="footer-social">
+                    <a href="https://discord.gg/casablancarp" target="_blank" class="social-link">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 CasaBlanca RolePlay. All rights reserved.</p>
+                <p>This server is a fictional MTA:SA RolePlay server. MTA:SA is a registered trademark of Multi Theft Auto.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Rules Modal -->
+    <div id="rulesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-scroll"></i> Server Rules</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>General Rules</h4>
+                <ol>
+                    <li>Respect all players and staff members</li>
+                    <li>No metagaming or powergaming</li>
+                    <li>No cheating, hacking, or exploiting</li>
+                    <li>English only in main chat</li>
+                    <li>No spamming or advertising</li>
+                    <li>Follow roleplay guidelines at all times</li>
+                </ol>
+                
+                <h4>RolePlay Rules</h4>
+                <ol>
+                    <li>Stay in character at all times</li>
+                    <li>No random deathmatching (RDM)</li>
+                    <li>No vehicle deathmatching (VDM)</li>
+                    <li>Fear roleplay is mandatory</li>
+                    <li>Value your character's life</li>
+                    <li>Proper initiation is required for robberies</li>
+                </ol>
+                
+                <h4>Application Guidelines</h4>
+                <ol>
+                    <li>Provide accurate information</li>
+                    <li>Write detailed experiences</li>
+                    <li>Be honest in your motivation</li>
+                    <li>One application per person</li>
+                    <li>No duplicate accounts</li>
+                </ol>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">I Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
